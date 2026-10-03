@@ -1,0 +1,71 @@
+package com.sutyaginev.tennis_scoreboard.domain;
+
+import java.util.Objects;
+import java.util.Optional;
+
+public class TennisMatch {
+
+    private TennisSet tennisSet =  new TennisSet();
+    private int firstSideSets;
+    private int secondSideSets;
+
+    public int getSideSets(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (side == Side.FIRST) {
+            return firstSideSets;
+        }
+
+        return secondSideSets;
+    }
+
+    public void addPointToSide(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+        checkIsFinished();
+
+        tennisSet.addPointToSide(side);
+
+        if (!tennisSet.isFinished()) {
+            return;
+        }
+
+        addSetToWinner(tennisSet.getWinner().orElseThrow(() -> new IllegalStateException("Set winner not found")));
+
+        if (isFinished()) {
+            return;
+        }
+
+        tennisSet = new  TennisSet();
+    }
+
+    public boolean isFinished() {
+        return getWinner().isPresent();
+    }
+
+    public Optional<Side> getWinner() {
+
+        if (firstSideSets >= 2) {
+            return Optional.of(Side.FIRST);
+        }
+
+        if (secondSideSets >= 2) {
+            return Optional.of(Side.SECOND);
+        }
+
+        return Optional.empty();
+    }
+
+    private void checkIsFinished() {
+        if (isFinished()) {
+            throw new IllegalStateException("Match is already finished");
+        }
+    }
+
+    private void addSetToWinner(Side winner) {
+        if (Side.FIRST.equals(winner)) {
+            firstSideSets++;
+        } else if (Side.SECOND.equals(winner)) {
+            secondSideSets++;
+        }
+    }
+}
