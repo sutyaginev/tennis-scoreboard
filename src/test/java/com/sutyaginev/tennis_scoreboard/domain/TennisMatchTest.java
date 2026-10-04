@@ -116,6 +116,53 @@ class TennisMatchTest {
         assertEquals(0, tennisMatch.getSideSets(Side.SECOND));
     }
 
+    @Test
+    void newMatchHasZeroScoreAndNoTieBreak() {
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.FIRST));
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.SECOND));
+        assertEquals(0, tennisMatch.getSideGames(Side.FIRST));
+        assertEquals(0, tennisMatch.getSideGames(Side.SECOND));
+        assertEquals(0, tennisMatch.getSideSets(Side.FIRST));
+        assertEquals(0, tennisMatch.getSideSets(Side.SECOND));
+        assertEquals(Optional.empty(), tennisMatch.getSideTieBreakPoints(Side.FIRST));
+        assertEquals(Optional.empty(), tennisMatch.getSideTieBreakPoints(Side.SECOND));
+    }
+
+    @Test
+    void winningGameIncrementsGamesAndStartsNewGameAtZero() {
+        addPointsToSide(Side.SECOND, 4);
+        assertEquals(0, tennisMatch.getSideGames(Side.FIRST));
+        assertEquals(1, tennisMatch.getSideGames(Side.SECOND));
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.FIRST));
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.SECOND));
+    }
+
+    @Test
+    void atSixAllTieBreakStartsAndRegularGamePointsAreUnavailable() {
+        addGamesToSide(Side.FIRST, 5);
+        addGamesToSide(Side.SECOND, 5);
+        addGamesToSide(Side.FIRST, 1);
+        addGamesToSide(Side.SECOND, 1);
+        assertEquals(Optional.empty(), tennisMatch.getSideGamePoints(Side.FIRST));
+        assertEquals(Optional.empty(), tennisMatch.getSideGamePoints(Side.SECOND));
+        assertEquals(6, tennisMatch.getSideGames(Side.FIRST));
+        assertEquals(6, tennisMatch.getSideGames(Side.SECOND));
+        assertEquals(Optional.of(0), tennisMatch.getSideTieBreakPoints(Side.FIRST));
+        assertEquals(Optional.of(0), tennisMatch.getSideTieBreakPoints(Side.SECOND));
+        assertTrue(tennisMatch.isTieBreakGoing());
+    }
+
+    @Test
+    void winningFirstSetIncrementsSetsAndStartsNewSetAtZero() {
+        addGamesToSide(Side.FIRST, 6);
+        assertEquals(1, tennisMatch.getSideSets(Side.FIRST));
+        assertEquals(0, tennisMatch.getSideSets(Side.SECOND));
+        assertEquals(0, tennisMatch.getSideGames(Side.FIRST));
+        assertEquals(0, tennisMatch.getSideGames(Side.SECOND));
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.FIRST));
+        assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.SECOND));
+    }
+
     private void addPointsToSide(Side side, int points) {
         for (int i = 0; i < points; i++) {
             tennisMatch.addPointToSide(side);

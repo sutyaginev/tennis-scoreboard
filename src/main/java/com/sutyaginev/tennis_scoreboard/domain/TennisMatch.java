@@ -5,7 +5,7 @@ import java.util.Optional;
 
 public class TennisMatch {
 
-    private TennisSet tennisSet =  new TennisSet();
+    private TennisSet tennisSet = new TennisSet();
     private int firstSideSets;
     private int secondSideSets;
 
@@ -17,6 +17,36 @@ public class TennisMatch {
         }
 
         return secondSideSets;
+    }
+
+    public int getSideGames(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (side == Side.FIRST) {
+            return tennisSet.getSideGames(Side.FIRST);
+        }
+
+        return tennisSet.getSideGames(Side.SECOND);
+    }
+
+    public Optional<RegularGamePoint> getSideGamePoints(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (side == Side.FIRST) {
+            return tennisSet.getSideGamePoints(Side.FIRST);
+        }
+
+        return tennisSet.getSideGamePoints(Side.SECOND);
+    }
+
+    public Optional<Integer> getSideTieBreakPoints(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (side == Side.FIRST) {
+            return tennisSet.getSideTieBreakPoints(Side.FIRST);
+        }
+
+        return tennisSet.getSideTieBreakPoints(Side.SECOND);
     }
 
     public void addPointToSide(Side side) {
@@ -35,7 +65,11 @@ public class TennisMatch {
             return;
         }
 
-        tennisSet = new  TennisSet();
+        tennisSet = new TennisSet();
+    }
+
+    public boolean isTieBreakGoing() {
+        return tennisSet.isTieBreakGoing();
     }
 
     public boolean isFinished() {

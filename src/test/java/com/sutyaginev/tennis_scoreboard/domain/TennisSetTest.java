@@ -119,6 +119,19 @@ class TennisSetTest {
     }
 
     @Test
+    void completedTieBreakKeepsFinalPointsAndHidesRegularGamePoints() {
+        addGamesToSide(Side.FIRST, 5);
+        addGamesToSide(Side.SECOND, 5);
+        addGamesToSide(Side.FIRST, 1);
+        addGamesToSide(Side.SECOND, 1);
+        addPointsToSide(Side.FIRST, 7);
+        assertEquals(Optional.empty(), tennisSet.getSideGamePoints(Side.FIRST));
+        assertEquals(Optional.empty(), tennisSet.getSideGamePoints(Side.SECOND));
+        assertEquals(Optional.of(7), tennisSet.getSideTieBreakPoints(Side.FIRST));
+        assertEquals(Optional.of(0), tennisSet.getSideTieBreakPoints(Side.SECOND));
+    }
+
+    @Test
     void itIsImpossibleToAddPointAfterSetIsFinished() {
         addGamesToSide(Side.FIRST, 6);
         assertTrue(tennisSet.isFinished());

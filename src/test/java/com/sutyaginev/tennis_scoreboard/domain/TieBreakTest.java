@@ -71,7 +71,7 @@ class TieBreakTest {
     }
 
     @Test
-    void throwingIllegalStateExceptionWhenAddingPointAfterGameIsFinished() {
+    void throwingIllegalStateExceptionWhenAddingPointAfterTieBreakIsFinished() {
         addPointsToSide(Side.FIRST, 7);
         assertTrue(tieBreak.isFinished());
         assertThrows(IllegalStateException.class, () -> tieBreak.addPointToSide(Side.FIRST));
@@ -84,7 +84,7 @@ class TieBreakTest {
     }
 
     @Test
-    void itIsPossibleToGetSideScoreAfterSetIsFinished() {
+    void itIsPossibleToGetSideScoreAfterTieBreakIsFinished() {
         addPointsToSide(Side.FIRST, 7);
         assertEquals(7, tieBreak.getSidePoints(Side.FIRST));
         assertEquals(0, tieBreak.getSidePoints(Side.SECOND));

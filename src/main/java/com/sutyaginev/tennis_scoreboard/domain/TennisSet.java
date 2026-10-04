@@ -20,6 +20,34 @@ public class TennisSet {
         return secondSideGames;
     }
 
+    public Optional<RegularGamePoint> getSideGamePoints(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (isTieBreakGoing() || isTieBreakFinished()) {
+            return Optional.empty();
+        }
+
+        if (side == Side.FIRST) {
+            return currentGame.getSidePoints(Side.FIRST);
+        }
+
+        return currentGame.getSidePoints(Side.SECOND);
+    }
+
+    public Optional<Integer> getSideTieBreakPoints(Side side) {
+        Objects.requireNonNull(side, "Side can't be null");
+
+        if (!isTieBreakGoing() && !isTieBreakFinished()) {
+            return Optional.empty();
+        }
+
+        if (side == Side.FIRST) {
+            return Optional.of(tieBreak.getSidePoints(Side.FIRST));
+        }
+
+        return Optional.of(tieBreak.getSidePoints(Side.SECOND));
+    }
+
     public void addPointToSide(Side side) {
         Objects.requireNonNull(side, "Side can't be null");
         checkIsFinished();
