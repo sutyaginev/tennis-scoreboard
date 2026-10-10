@@ -1,9 +1,9 @@
 package com.sutyaginev.tennis_scoreboard.service;
 
 import com.sutyaginev.tennis_scoreboard.domain.CurrentMatch;
+import com.sutyaginev.tennis_scoreboard.exception.NotFoundException;
 
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -19,13 +19,17 @@ public class CurrentMatchService {
         return uuid;
     }
 
-    public Optional<CurrentMatch> getCurrentMatch(UUID uuid) {
+    public CurrentMatch getCurrentMatch(UUID uuid) {
         CurrentMatch currentMatch = currentMatches.get(uuid);
 
         if (currentMatch == null) {
-            return Optional.empty();
+            throw new NotFoundException("Match not found");
         }
 
-        return Optional.of(currentMatch);
+        return currentMatch;
+    }
+
+    public void addPointToPlayer(UUID uuid, String playerName) {
+        getCurrentMatch(uuid).addPointToPlayer(playerName);
     }
 }
