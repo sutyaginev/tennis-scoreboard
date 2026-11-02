@@ -2,11 +2,13 @@ package com.sutyaginev.tennis_scoreboard.service;
 
 import com.sutyaginev.tennis_scoreboard.domain.CurrentMatch;
 import com.sutyaginev.tennis_scoreboard.exception.NotFoundException;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Service
 public class CurrentMatchService {
 
     private final Map<UUID, CurrentMatch> currentMatches = new ConcurrentHashMap<>();
