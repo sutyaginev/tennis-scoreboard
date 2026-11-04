@@ -5,24 +5,36 @@ import java.util.Optional;
 
 public class CurrentMatch {
 
-    private final String firstName;
-    private final String secondName;
+    private final String firstPlayerName;
+    private final String secondPlayerName;
     private final TennisMatch currentMatch = new TennisMatch();
 
-    public CurrentMatch(String firstName, String secondName) {
-        Objects.requireNonNull(firstName, "First player name can't be null");
-        Objects.requireNonNull(secondName, "Second player name can't be null");
+    public CurrentMatch(String firstPlayerName, String secondPlayerName) {
+        Objects.requireNonNull(firstPlayerName, "First player name can't be null");
+        Objects.requireNonNull(secondPlayerName, "Second player name can't be null");
 
-        if (firstName.isBlank() || secondName.isBlank()) {
+        if (firstPlayerName.isBlank() || secondPlayerName.isBlank()) {
             throw new IllegalArgumentException("Names can't be empty");
         }
 
-        if (Objects.equals(firstName.trim(), secondName.trim())) {
+        if (Objects.equals(firstPlayerName.trim(), secondPlayerName.trim())) {
             throw new IllegalArgumentException("Names can't be the same");
         }
 
-        this.firstName = firstName.trim();
-        this.secondName = secondName.trim();
+        this.firstPlayerName = firstPlayerName.trim();
+        this.secondPlayerName = secondPlayerName.trim();
+    }
+
+    public String getFirstPlayerName() {
+        return firstPlayerName;
+    }
+
+    public String getSecondPlayerName() {
+        return secondPlayerName;
+    }
+
+    public Optional<Side> getWinner() {
+        return currentMatch.getWinner();
     }
 
     public int getSideSets(String playerName) {
@@ -30,7 +42,7 @@ public class CurrentMatch {
     }
 
     public int getSideGames(String playerName) {
-        return  currentMatch.getSideGames(playerNameToSide(playerName));
+        return currentMatch.getSideGames(playerNameToSide(playerName));
     }
 
     public Optional<RegularGamePoint> getSideGamePoints(String playerName) {
@@ -48,11 +60,11 @@ public class CurrentMatch {
     private Side playerNameToSide(String playerName) {
         Objects.requireNonNull(playerName, "Player name can't be null");
 
-        if (playerName.equals(firstName)) {
+        if (playerName.equals(firstPlayerName)) {
             return Side.FIRST;
-        }  else if (playerName.equals(secondName)) {
+        } else if (playerName.equals(secondPlayerName)) {
             return Side.SECOND;
-        }  else {
+        } else {
             throw new IllegalArgumentException("Player name " + playerName + " not found");
         }
     }

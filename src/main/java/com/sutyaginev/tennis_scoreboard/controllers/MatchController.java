@@ -2,15 +2,14 @@ package com.sutyaginev.tennis_scoreboard.controllers;
 
 import com.sutyaginev.tennis_scoreboard.dto.CreateMatchRequest;
 import com.sutyaginev.tennis_scoreboard.dto.CreateMatchResponse;
+import com.sutyaginev.tennis_scoreboard.dto.MatchScoreResponse;
 import com.sutyaginev.tennis_scoreboard.service.CurrentMatchService;
+import com.sutyaginev.tennis_scoreboard.utils.MatchScoreMapper;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -23,6 +22,14 @@ public class MatchController {
     @Autowired
     public MatchController(CurrentMatchService currentMatchService) {
         this.currentMatchService = currentMatchService;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<MatchScoreResponse> getMatchScore(@PathVariable("id") UUID uuid) {
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(MatchScoreMapper.toMatchScoreResponse(currentMatchService.getCurrentMatch(uuid)));
     }
 
     @PostMapping(consumes = "application/json")
