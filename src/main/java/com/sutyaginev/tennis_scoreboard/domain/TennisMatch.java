@@ -1,5 +1,7 @@
 package com.sutyaginev.tennis_scoreboard.domain;
 
+import com.sutyaginev.tennis_scoreboard.exception.MatchAlreadyFinishedException;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -91,7 +93,7 @@ public class TennisMatch {
 
     private void checkIsFinished() {
         if (isFinished()) {
-            throw new IllegalStateException("Match is already finished");
+            throw new MatchAlreadyFinishedException("Match is already finished");
         }
     }
 

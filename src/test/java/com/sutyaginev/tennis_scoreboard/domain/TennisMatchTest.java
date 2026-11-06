@@ -1,5 +1,6 @@
 package com.sutyaginev.tennis_scoreboard.domain;
 
+import com.sutyaginev.tennis_scoreboard.exception.MatchAlreadyFinishedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -91,7 +92,7 @@ class TennisMatchTest {
     void addingPointAfterMatchIsFinishedThrowsException() {
         addSetsToSide(Side.FIRST, 2);
         assertTrue(tennisMatch.isFinished());
-        assertThrows(IllegalStateException.class, () -> tennisMatch.addPointToSide(Side.SECOND));
+        assertThrows(MatchAlreadyFinishedException.class, () -> tennisMatch.addPointToSide(Side.SECOND));
     }
 
     @Test

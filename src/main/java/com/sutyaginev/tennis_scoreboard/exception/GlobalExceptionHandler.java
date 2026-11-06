@@ -1,13 +1,12 @@
 package com.sutyaginev.tennis_scoreboard.exception;
 
+import com.sutyaginev.tennis_scoreboard.dto.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import com.sutyaginev.tennis_scoreboard.dto.*;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -43,6 +42,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleNotFound(NotFoundException ex) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(MatchAlreadyFinishedException.class)
+    public ResponseEntity<ErrorResponse> handleConflict(MatchAlreadyFinishedException ex) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponse(ex.getMessage()));
     }
 }

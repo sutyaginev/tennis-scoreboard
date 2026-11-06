@@ -1,5 +1,6 @@
 package com.sutyaginev.tennis_scoreboard.controllers;
 
+import com.sutyaginev.tennis_scoreboard.dto.AddPointRequest;
 import com.sutyaginev.tennis_scoreboard.dto.CreateMatchRequest;
 import com.sutyaginev.tennis_scoreboard.dto.CreateMatchResponse;
 import com.sutyaginev.tennis_scoreboard.dto.MatchScoreResponse;
@@ -39,5 +40,15 @@ public class MatchController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(new CreateMatchResponse(uuid));
+    }
+
+    @PostMapping(path = "/{uuid}/point", consumes = "application/json")
+    public ResponseEntity<MatchScoreResponse> addPoint(@Valid @RequestBody AddPointRequest request,
+                                                       @PathVariable("uuid") UUID uuid) {
+        currentMatchService.addPointToPlayer(uuid, request.getName());
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(MatchScoreMapper.toMatchScoreResponse(currentMatchService.getCurrentMatch(uuid)));
     }
 }
