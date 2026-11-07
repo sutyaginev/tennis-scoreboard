@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
+import java.util.concurrent.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -162,6 +163,44 @@ class TennisMatchTest {
         assertEquals(0, tennisMatch.getSideGames(Side.SECOND));
         assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.FIRST));
         assertEquals(Optional.of(RegularGamePoint.ZERO), tennisMatch.getSideGamePoints(Side.SECOND));
+    }
+
+    @Test
+    void concurrentPointsAreBothCountedAcrossGameBoundary() throws Exception {
+        addPointsToSide(Side.FIRST, 3);
+
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch readyGate = new CountDownLatch(2);
+        CountDownLatch startGate = new CountDownLatch(1);
+
+        Runnable task = () -> {
+            try {
+                readyGate.countDown();
+                startGate.await();
+                tennisMatch.addPointToSide(Side.FIRST);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        };
+
+        Future<?> future1 = executor.submit(task);
+        Future<?> future2 = executor.submit(task);
+
+        try {
+            assertTrue(readyGate.await(2, TimeUnit.SECONDS));
+            startGate.countDown();
+            future1.get(2, TimeUnit.SECONDS);
+            future2.get(2, TimeUnit.SECONDS);
+        } catch (TimeoutException e) {
+            fail("Тест завис!");
+        } catch (ExecutionException e) {
+            fail("Ошибка в методе: " + e.getCause());
+        } finally {
+            executor.shutdownNow();
+        }
+
+        assertEquals(1, tennisMatch.getSideGames(Side.FIRST));
+        assertEquals(Optional.of(RegularGamePoint.FIFTEEN), tennisMatch.getSideGamePoints(Side.FIRST));
     }
 
     private void addPointsToSide(Side side, int points) {

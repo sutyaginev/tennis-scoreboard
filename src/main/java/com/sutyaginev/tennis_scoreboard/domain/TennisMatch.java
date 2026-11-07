@@ -51,7 +51,7 @@ public class TennisMatch {
         return tennisSet.getSideTieBreakPoints(Side.SECOND);
     }
 
-    public void addPointToSide(Side side) {
+    public synchronized void addPointToSide(Side side) {
         Objects.requireNonNull(side, "Side can't be null");
         checkIsFinished();
 
