@@ -96,7 +96,6 @@ class CurrentMatchTest {
     @Test
     void constructorTrimsNamesUsedForLookup() {
         currentMatch = new CurrentMatch(" Ilya ", " Vera ");
-
         currentMatch.addPointToPlayer("Ilya");
         assertEquals(Optional.of(RegularGamePoint.FIFTEEN), currentMatch.getSideGamePoints("Ilya"));
         assertEquals(Optional.of(RegularGamePoint.ZERO), currentMatch.getSideGamePoints("Vera"));
@@ -120,6 +119,18 @@ class CurrentMatchTest {
         assertThrows(IllegalArgumentException.class, () -> currentMatch.getSideGames("John"));
         assertThrows(IllegalArgumentException.class, () -> currentMatch.getSideTieBreakPoints("Emma"));
         assertThrows(IllegalArgumentException.class, () -> currentMatch.getSideSets("Isaac"));
+    }
+
+    @Test
+    void snapshotRemainsUnchangedAfterPointIsAdded() {
+        currentMatch = new CurrentMatch("Ilya", "Vera");
+        addPointsToPlayer("Ilya", 1);
+        MatchState matchStateBefore = currentMatch.getMatchState();
+        assertEquals(RegularGamePoint.FIFTEEN, matchStateBefore.getFirstSidePoints());
+        addPointsToPlayer("Ilya", 1);
+        MatchState matchStateAfter = currentMatch.getMatchState();
+        assertEquals(RegularGamePoint.FIFTEEN, matchStateBefore.getFirstSidePoints());
+        assertEquals(RegularGamePoint.THIRTY, matchStateAfter.getFirstSidePoints());
     }
 
     private void addPointsToPlayer(String playerName, int points) {

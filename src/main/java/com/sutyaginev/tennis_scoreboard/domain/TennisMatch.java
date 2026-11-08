@@ -91,6 +91,18 @@ public class TennisMatch {
         return Optional.empty();
     }
 
+    public synchronized MatchState getMatchState() {
+        return new MatchState(tennisSet.getSideGamePoints(Side.FIRST).orElse(null),
+                tennisSet.getSideGamePoints(Side.SECOND).orElse(null),
+                tennisSet.getSideTieBreakPoints(Side.FIRST).orElse(null),
+                tennisSet.getSideTieBreakPoints(Side.SECOND).orElse(null),
+                tennisSet.getSideGames(Side.FIRST),
+                tennisSet.getSideGames(Side.SECOND),
+                firstSideSets,
+                secondSideSets,
+                getWinner().orElse(null));
+    }
+
     private void checkIsFinished() {
         if (isFinished()) {
             throw new MatchAlreadyFinishedException("Match is already finished");

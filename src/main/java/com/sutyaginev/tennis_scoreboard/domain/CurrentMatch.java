@@ -5,9 +5,9 @@ import java.util.Optional;
 
 public class CurrentMatch {
 
+    private final TennisMatch currentMatch;
     private final String firstPlayerName;
     private final String secondPlayerName;
-    private final TennisMatch currentMatch = new TennisMatch();
 
     public CurrentMatch(String firstPlayerName, String secondPlayerName) {
         Objects.requireNonNull(firstPlayerName, "First player name can't be null");
@@ -23,6 +23,7 @@ public class CurrentMatch {
 
         this.firstPlayerName = firstPlayerName.trim();
         this.secondPlayerName = secondPlayerName.trim();
+        currentMatch = new TennisMatch();
     }
 
     public String getFirstPlayerName() {
@@ -51,6 +52,10 @@ public class CurrentMatch {
 
     public Optional<Integer> getSideTieBreakPoints(String playerName) {
         return currentMatch.getSideTieBreakPoints(playerNameToSide(playerName));
+    }
+
+    public MatchState getMatchState() {
+        return currentMatch.getMatchState();
     }
 
     public void addPointToPlayer(String playerName) {
