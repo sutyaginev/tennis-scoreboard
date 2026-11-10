@@ -23,6 +23,11 @@ public class CurrentMatch {
 
         this.firstPlayerName = firstPlayerName.trim();
         this.secondPlayerName = secondPlayerName.trim();
+
+        if (this.firstPlayerName.length() > 50 ||  this.secondPlayerName.length() > 50) {
+            throw new IllegalArgumentException("Player name must not exceed 50 characters");
+        }
+
         currentMatch = new TennisMatch();
     }
 

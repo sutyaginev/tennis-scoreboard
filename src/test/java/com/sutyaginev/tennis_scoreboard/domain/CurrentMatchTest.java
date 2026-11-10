@@ -133,6 +133,17 @@ class CurrentMatchTest {
         assertEquals(RegularGamePoint.THIRTY, matchStateAfter.getFirstSidePoints());
     }
 
+    @Test
+    void constructorAcceptsMaximumLengthNameAfterTrimming() {
+        currentMatch = new CurrentMatch(" Aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeee ", "Vera");
+    }
+
+    @Test
+    void constructorRejectsNameExceedingMaximumLengthAfterTrimming() {
+        assertThrows(IllegalArgumentException.class, () ->
+                currentMatch = new CurrentMatch(" Aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeef ", "Vera"));
+    }
+
     private void addPointsToPlayer(String playerName, int points) {
         for (int i = 0; i < points; i++) {
             currentMatch.addPointToPlayer(playerName);
