@@ -45,10 +45,8 @@ public class MatchController {
     @PostMapping(path = "/{uuid}/point", consumes = "application/json")
     public ResponseEntity<MatchScoreResponse> addPoint(@Valid @RequestBody AddPointRequest request,
                                                        @PathVariable("uuid") UUID uuid) {
-        currentMatchService.addPointToPlayer(uuid, request.getName());
-
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(MatchScoreMapper.toMatchScoreResponse(currentMatchService.getCurrentMatch(uuid)));
+                .body(currentMatchService.addPointToPlayer(uuid, request.getName()));
     }
 }

@@ -24,7 +24,7 @@ public class CurrentMatch {
         this.firstPlayerName = firstPlayerName.trim();
         this.secondPlayerName = secondPlayerName.trim();
 
-        if (this.firstPlayerName.length() > 50 ||  this.secondPlayerName.length() > 50) {
+        if (this.firstPlayerName.length() > 50 || this.secondPlayerName.length() > 50) {
             throw new IllegalArgumentException("Player name must not exceed 50 characters");
         }
 
@@ -37,6 +37,10 @@ public class CurrentMatch {
 
     public String getSecondPlayerName() {
         return secondPlayerName;
+    }
+
+    public boolean isFinished() {
+        return getWinner().isPresent();
     }
 
     public Optional<Side> getWinner() {
