@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -79,4 +80,19 @@ public class CurrentMatchService {
 
         return MatchScoreMapper.toMatchScoreResponse(currentMatch);
     }
+
+    @Transactional
+    public List<Match> getAllMatches(int pageNumber, int pageSize, String name) {
+        return matchDAO.findAll(pageNumber, pageSize, name);
+    }
+
+    @Transactional
+    public long getCount(String name) {
+        return matchDAO.findCount(name);
+    }
+
+//    @Transactional
+//    public List<Match> getMatchesByPage(int pageNumber, int pageSize) {
+//        return matchDAO.findByPage(pageNumber, pageSize);
+//    }
 }
