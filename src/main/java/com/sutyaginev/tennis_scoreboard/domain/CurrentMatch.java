@@ -1,5 +1,7 @@
 package com.sutyaginev.tennis_scoreboard.domain;
 
+import com.sutyaginev.tennis_scoreboard.utils.PlayerName;
+
 import java.util.Objects;
 import java.util.Optional;
 
@@ -10,24 +12,15 @@ public class CurrentMatch {
     private final String secondPlayerName;
 
     public CurrentMatch(String firstPlayerName, String secondPlayerName) {
-        Objects.requireNonNull(firstPlayerName, "First player name can't be null");
-        Objects.requireNonNull(secondPlayerName, "Second player name can't be null");
+        String normalFirstPlayerName = PlayerName.normalize(firstPlayerName);
+        String normalSecondPlayerName = PlayerName.normalize(secondPlayerName);
 
-        if (firstPlayerName.isBlank() || secondPlayerName.isBlank()) {
-            throw new IllegalArgumentException("Names can't be empty");
-        }
-
-        if (Objects.equals(firstPlayerName.trim(), secondPlayerName.trim())) {
+        if (Objects.equals(normalFirstPlayerName, normalSecondPlayerName)) {
             throw new IllegalArgumentException("Names can't be the same");
         }
 
-        this.firstPlayerName = firstPlayerName.trim();
-        this.secondPlayerName = secondPlayerName.trim();
-
-        if (this.firstPlayerName.length() > 50 || this.secondPlayerName.length() > 50) {
-            throw new IllegalArgumentException("Player name must not exceed 50 characters");
-        }
-
+        this.firstPlayerName = normalFirstPlayerName;
+        this.secondPlayerName = normalSecondPlayerName;
         currentMatch = new TennisMatch();
     }
 
@@ -72,14 +65,14 @@ public class CurrentMatch {
     }
 
     private Side playerNameToSide(String playerName) {
-        Objects.requireNonNull(playerName, "Player name can't be null");
+        String normalPlayerName = PlayerName.normalize(playerName);
 
-        if (playerName.equals(firstPlayerName)) {
+        if (normalPlayerName.equals(firstPlayerName)) {
             return Side.FIRST;
-        } else if (playerName.equals(secondPlayerName)) {
+        } else if (normalPlayerName.equals(secondPlayerName)) {
             return Side.SECOND;
         } else {
-            throw new IllegalArgumentException("Player name " + playerName + " not found");
+            throw new IllegalArgumentException("Player name " + normalPlayerName + " not found");
         }
     }
 }
