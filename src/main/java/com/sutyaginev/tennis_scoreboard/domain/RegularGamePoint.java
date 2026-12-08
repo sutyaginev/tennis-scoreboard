@@ -5,5 +5,19 @@ public enum RegularGamePoint {
     FIFTEEN,
     THIRTY,
     FORTY,
-    ADVANTAGE
+    ADVANTAGE,
+    WON;
+
+    public boolean isLessThanForty() {
+        return this == ZERO || this == FIFTEEN || this == THIRTY;
+    }
+
+    public RegularGamePoint next() {
+        return switch (this) {
+            case ZERO -> FIFTEEN;
+            case FIFTEEN -> THIRTY;
+            case THIRTY -> FORTY;
+            default -> throw new IllegalStateException();
+        };
+    }
 }

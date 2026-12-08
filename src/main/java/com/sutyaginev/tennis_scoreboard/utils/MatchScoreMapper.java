@@ -48,6 +48,7 @@ public final class MatchScoreMapper {
             case THIRTY -> "30";
             case FORTY -> "40";
             case ADVANTAGE -> "AD";
+            case WON -> throw new IllegalStateException("Unexpected value: " + points);
         };
     }
 

@@ -2,5 +2,9 @@ package com.sutyaginev.tennis_scoreboard.domain;
 
 public enum Side {
     FIRST,
-    SECOND
+    SECOND;
+
+    public Side opposite() {
+        return this == FIRST ? SECOND : FIRST;
+    }
 }
