@@ -4,11 +4,11 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({"name", "points", "games", "sets", "tieBreakPoints"})
 public class PlayerScoreResponse {
-    private String name;
-    private String points;
-    private int games;
-    private int sets;
-    private Integer tieBreakPoints;
+    private final String name;
+    private final String points;
+    private final int games;
+    private final int sets;
+    private final Integer tieBreakPoints;
 
     public PlayerScoreResponse(String name, String points, int games, int sets, Integer tieBreakPoints) {
         this.name = name;

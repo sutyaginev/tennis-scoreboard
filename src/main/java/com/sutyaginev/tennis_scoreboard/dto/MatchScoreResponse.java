@@ -1,9 +1,9 @@
 package com.sutyaginev.tennis_scoreboard.dto;
 
 public class MatchScoreResponse {
-    private PlayerScoreResponse firstPlayer;
-    private PlayerScoreResponse secondPlayer;
-    private String winnerName;
+    private final PlayerScoreResponse firstPlayer;
+    private final PlayerScoreResponse secondPlayer;
+    private final String winnerName;
 
     public MatchScoreResponse(PlayerScoreResponse firstPlayer, PlayerScoreResponse secondPlayer, String winnerName) {
         this.firstPlayer = firstPlayer;
