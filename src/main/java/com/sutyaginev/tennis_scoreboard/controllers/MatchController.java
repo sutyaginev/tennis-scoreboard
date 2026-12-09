@@ -2,6 +2,7 @@ package com.sutyaginev.tennis_scoreboard.controllers;
 
 import com.sutyaginev.tennis_scoreboard.dto.*;
 import com.sutyaginev.tennis_scoreboard.service.CurrentMatchService;
+import com.sutyaginev.tennis_scoreboard.service.MatchPage;
 import com.sutyaginev.tennis_scoreboard.utils.MatchScoreMapper;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,13 +42,16 @@ public class MatchController {
             throw new IllegalArgumentException("Page number must be greater than zero");
         }
 
-        List<MatchDTO> matches = currentMatchService.getAllMatches(page, PAGE_SIZE, name).stream()
+        MatchPage matchPage = currentMatchService.getMatchPage(page, PAGE_SIZE, name);
+
+        List<MatchDTO> matches = matchPage.getMatches()
+                .stream()
                 .map(match -> new MatchDTO(match.getFirstPlayer().getName(),
                         match.getSecondPlayer().getName(),
                         match.getWinner().getName()))
                 .toList();
 
-        long totalPages = (long) Math.ceil((double) currentMatchService.getCount(name) / PAGE_SIZE);
+        long totalPages = (long) Math.ceil((double) matchPage.getTotalMatches() / PAGE_SIZE);
 
         return ResponseEntity
                 .status(HttpStatus.OK)

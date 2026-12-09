@@ -36,18 +36,21 @@ public class MatchDAO {
         session.persist(match);
     }
 
-    public List<Match> findAll(int pageNumber, int pageSize, String name) {
+    public List<Match> findMatchPage(int offset, int limit, String name) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder cb = session.getCriteriaBuilder();
         CriteriaQuery<Match> query = cb.createQuery(Match.class);
         Root<Match> root = query.from(Match.class);
 
+        root.fetch("firstPlayer");
+        root.fetch("secondPlayer");
+        root.fetch("winner");
         buildPlayerNamePredicate(cb, root, name).ifPresent(query::where);
         query.orderBy(cb.asc(root.get("id")));
 
         return session.createQuery(query)
-                .setFirstResult((pageNumber - 1) * pageSize)
-                .setMaxResults(pageSize)
+                .setFirstResult(offset)
+                .setMaxResults(limit)
                 .getResultList();
     }
 

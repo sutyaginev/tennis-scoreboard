@@ -82,17 +82,15 @@ public class CurrentMatchService {
     }
 
     @Transactional
-    public List<Match> getAllMatches(int pageNumber, int pageSize, String name) {
-        return matchDAO.findAll(pageNumber, pageSize, name);
+    public MatchPage getMatchPage(int pageNumber, int pageSize, String name) {
+        return new MatchPage(getMatches(pageNumber, pageSize, name), getCount(name));
     }
 
-    @Transactional
-    public long getCount(String name) {
+    private List<Match> getMatches(int pageNumber, int pageSize, String name) {
+        return matchDAO.findMatchPage((pageNumber - 1) * pageSize, pageSize, name);
+    }
+
+    private long getCount(String name) {
         return matchDAO.findCount(name);
     }
-
-//    @Transactional
-//    public List<Match> getMatchesByPage(int pageNumber, int pageSize) {
-//        return matchDAO.findByPage(pageNumber, pageSize);
-//    }
 }

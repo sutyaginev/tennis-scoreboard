@@ -1,12 +1,10 @@
 package com.sutyaginev.tennis_scoreboard;
 
 import com.sutyaginev.tennis_scoreboard.config.SpringConfig;
-import com.sutyaginev.tennis_scoreboard.dao.MatchDAO;
 import com.sutyaginev.tennis_scoreboard.dao.PlayerDAO;
-import com.sutyaginev.tennis_scoreboard.service.CurrentMatchService;
+import com.sutyaginev.tennis_scoreboard.model.Player;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-import java.util.UUID;
+import org.springframework.dao.DataIntegrityViolationException;
 
 public class HibernateTest {
     public static void main(String[] args) {
@@ -43,24 +41,31 @@ public class HibernateTest {
 //            System.out.println(playerDAO.getPlayer(player.getId()));
 //        }
 
+//        try (AnnotationConfigApplicationContext context =
+//                     new AnnotationConfigApplicationContext(SpringConfig.class)) {
+//
+//            MatchDAO matchDAO = context.getBean(MatchDAO.class);
+//            PlayerDAO playerDAO = context.getBean(PlayerDAO.class);
+//            CurrentMatchService currentMatchService = context.getBean(CurrentMatchService.class);
+//
+//            matchDAO.getMatch(234L);
+//            playerDAO.getPlayer(234L);
+//
+//            UUID uuid = currentMatchService.createCurrentMatch("Ilya", "Evgen");
+//
+//            for (int i = 0; i < 48; i++) {
+//                currentMatchService.addPointToPlayer(uuid, "Ilya");
+//            }
+//
+//            System.out.println(currentMatchService.getCurrentMatch(uuid));
+//        }
+
         try (AnnotationConfigApplicationContext context =
                      new AnnotationConfigApplicationContext(SpringConfig.class)) {
-
-            MatchDAO matchDAO = context.getBean(MatchDAO.class);
             PlayerDAO playerDAO = context.getBean(PlayerDAO.class);
-            CurrentMatchService currentMatchService = context.getBean(CurrentMatchService.class);
-
-            matchDAO.getMatch(234L);
-            playerDAO.getPlayer(234L);
-
-            UUID uuid = currentMatchService.createCurrentMatch("Ilya", "Evgen");
-
-            for (int i = 0; i < 48; i++) {
-                currentMatchService.addPointToPlayer(uuid, "Ilya");
-            }
-
-            System.out.println(currentMatchService.getCurrentMatch(uuid));
-
+            playerDAO.savePlayer(new Player("Yakov"));
+        } catch (DataIntegrityViolationException ex) {
+            System.out.println("DataIntegrityViolationException");
         }
     }
 }

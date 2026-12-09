@@ -1,6 +1,7 @@
 package com.sutyaginev.tennis_scoreboard.exception;
 
 import com.sutyaginev.tennis_scoreboard.dto.ErrorResponse;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -47,6 +48,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MatchAlreadyFinishedException.class)
     public ResponseEntity<ErrorResponse> handleConflict(MatchAlreadyFinishedException ex) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException ex) {
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponse(ex.getMessage()));
