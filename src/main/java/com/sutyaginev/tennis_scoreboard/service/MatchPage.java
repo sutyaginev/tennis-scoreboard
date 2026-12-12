@@ -1,20 +1,20 @@
 package com.sutyaginev.tennis_scoreboard.service;
 
-import com.sutyaginev.tennis_scoreboard.model.Match;
+import com.sutyaginev.tennis_scoreboard.dto.MatchDTO;
 
 import java.util.List;
 
 public class MatchPage {
 
-    private final List<Match> matches;
+    private final List<MatchDTO> matches;
     private final long totalMatches;
 
-    public MatchPage(List<Match> matches, long totalMatches) {
+    public MatchPage(List<MatchDTO> matches, long totalMatches) {
         this.matches = matches;
         this.totalMatches = totalMatches;
     }
 
-    public List<Match> getMatches() {
+    public List<MatchDTO> getMatches() {
         return matches;
     }
 

@@ -3,7 +3,7 @@ package com.sutyaginev.tennis_scoreboard.controllers;
 import com.sutyaginev.tennis_scoreboard.dto.*;
 import com.sutyaginev.tennis_scoreboard.service.CurrentMatchService;
 import com.sutyaginev.tennis_scoreboard.service.MatchPage;
-import com.sutyaginev.tennis_scoreboard.utils.MatchScoreMapper;
+import com.sutyaginev.tennis_scoreboard.service.MatchPageService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,11 +18,13 @@ import java.util.UUID;
 public class MatchController {
 
     private final CurrentMatchService currentMatchService;
+    private final MatchPageService matchPageService;
     private final int PAGE_SIZE = 10;
 
     @Autowired
-    public MatchController(CurrentMatchService currentMatchService) {
+    public MatchController(CurrentMatchService currentMatchService, MatchPageService matchPageService) {
         this.currentMatchService = currentMatchService;
+        this.matchPageService = matchPageService;
     }
 
     @GetMapping("/{id}")
@@ -30,7 +32,7 @@ public class MatchController {
 
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(MatchScoreMapper.toMatchScoreResponse(currentMatchService.getCurrentMatch(uuid)));
+                .body(currentMatchService.getCurrentMatchScore(uuid));
     }
 
     @GetMapping
@@ -42,15 +44,8 @@ public class MatchController {
             throw new IllegalArgumentException("Page number must be greater than zero");
         }
 
-        MatchPage matchPage = currentMatchService.getMatchPage(page, PAGE_SIZE, name);
-
-        List<MatchDTO> matches = matchPage.getMatches()
-                .stream()
-                .map(match -> new MatchDTO(match.getFirstPlayer().getName(),
-                        match.getSecondPlayer().getName(),
-                        match.getWinner().getName()))
-                .toList();
-
+        MatchPage matchPage = matchPageService.getMatchPage(page, PAGE_SIZE, name);
+        List<MatchDTO> matches = matchPage.getMatches();
         long totalPages = (long) Math.ceil((double) matchPage.getTotalMatches() / PAGE_SIZE);
 
         return ResponseEntity

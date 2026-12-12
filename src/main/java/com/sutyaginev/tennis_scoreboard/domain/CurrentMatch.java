@@ -60,8 +60,8 @@ public class CurrentMatch {
         return currentMatch.getMatchState();
     }
 
-    public void addPointToPlayer(String playerName) {
-        currentMatch.addPointToSide(playerNameToSide(playerName));
+    public boolean addPointToPlayer(String playerName) {
+        return currentMatch.addPointToSide(playerNameToSide(playerName));
     }
 
     private Side playerNameToSide(String playerName) {

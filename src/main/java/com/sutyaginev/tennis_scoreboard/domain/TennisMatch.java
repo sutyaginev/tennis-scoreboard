@@ -51,23 +51,25 @@ public class TennisMatch {
         return tennisSet.getSideTieBreakPoints(Side.SECOND);
     }
 
-    public synchronized void addPointToSide(Side side) {
+    public synchronized boolean addPointToSide(Side side) {
         Objects.requireNonNull(side, "Side can't be null");
         checkIsFinished();
 
         tennisSet.addPointToSide(side);
 
         if (!tennisSet.isFinished()) {
-            return;
+            return false;
         }
 
         addSetToWinner(tennisSet.getWinner().orElseThrow(() -> new IllegalStateException("Set winner not found")));
 
         if (isFinished()) {
-            return;
+            return true;
         }
 
         tennisSet = new TennisSet();
+
+        return false;
     }
 
     public boolean isTieBreakGoing() {

@@ -13,7 +13,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -52,12 +51,16 @@ public class CurrentMatchService {
         return currentMatch;
     }
 
+    public MatchScoreResponse getCurrentMatchScore(UUID uuid) {
+        return MatchScoreMapper.toMatchScoreResponse(getCurrentMatch(uuid));
+    }
+
     @Transactional
     public MatchScoreResponse addPointToPlayer(UUID uuid, String playerName) {
         CurrentMatch currentMatch = getCurrentMatch(uuid);
-        currentMatch.addPointToPlayer(playerName);
+        boolean matchFinishedByThisPoint = currentMatch.addPointToPlayer(playerName);
 
-        if (currentMatch.isFinished()) {
+        if (matchFinishedByThisPoint) {
             Player firstPlayer = playerDAO.getPlayerByName(currentMatch.getFirstPlayerName())
                     .orElseGet(() -> new Player(currentMatch.getFirstPlayerName()));
 
@@ -79,18 +82,5 @@ public class CurrentMatchService {
         }
 
         return MatchScoreMapper.toMatchScoreResponse(currentMatch);
-    }
-
-    @Transactional
-    public MatchPage getMatchPage(int pageNumber, int pageSize, String name) {
-        return new MatchPage(getMatches(pageNumber, pageSize, name), getCount(name));
-    }
-
-    private List<Match> getMatches(int pageNumber, int pageSize, String name) {
-        return matchDAO.findMatchPage((pageNumber - 1) * pageSize, pageSize, name);
-    }
-
-    private long getCount(String name) {
-        return matchDAO.findCount(name);
     }
 }
