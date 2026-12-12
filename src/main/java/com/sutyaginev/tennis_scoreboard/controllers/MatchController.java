@@ -2,7 +2,6 @@ package com.sutyaginev.tennis_scoreboard.controllers;
 
 import com.sutyaginev.tennis_scoreboard.dto.*;
 import com.sutyaginev.tennis_scoreboard.service.CurrentMatchService;
-import com.sutyaginev.tennis_scoreboard.service.MatchPage;
 import com.sutyaginev.tennis_scoreboard.service.MatchPageService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -19,7 +17,7 @@ public class MatchController {
 
     private final CurrentMatchService currentMatchService;
     private final MatchPageService matchPageService;
-    private final int PAGE_SIZE = 10;
+
 
     @Autowired
     public MatchController(CurrentMatchService currentMatchService, MatchPageService matchPageService) {
@@ -44,13 +42,9 @@ public class MatchController {
             throw new IllegalArgumentException("Page number must be greater than zero");
         }
 
-        MatchPage matchPage = matchPageService.getMatchPage(page, PAGE_SIZE, name);
-        List<MatchDTO> matches = matchPage.getMatches();
-        long totalPages = (long) Math.ceil((double) matchPage.getTotalMatches() / PAGE_SIZE);
-
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(new MatchesResponse(matches, totalPages == 0 ? 0 : page, totalPages));
+                .body(matchPageService.getMatchResponse(page, name));
     }
 
     @PostMapping(consumes = "application/json")
