@@ -25,12 +25,6 @@ public class MatchDAO {
     }
 
     @Transactional
-    public Optional<Match> getMatch(Long id) {
-        Session session = sessionFactory.getCurrentSession();
-        return Optional.ofNullable(session.find(Match.class, id));
-    }
-
-    @Transactional
     public void saveMatch(Match match) {
         Session session = sessionFactory.getCurrentSession();
         session.persist(match);
@@ -69,9 +63,11 @@ public class MatchDAO {
 
     private Optional<Predicate> buildPlayerNamePredicate(CriteriaBuilder cb, Root<Match> root, String name) {
         if (name != null && !name.isBlank()) {
+            String pattern = "%" + name.trim().toLowerCase() + "%";
+
             Predicate or = cb.or(
-                    cb.equal(root.get("firstPlayer").get("name"), name),
-                    cb.equal(root.get("secondPlayer").get("name"), name)
+                    cb.like(cb.lower(root.get("firstPlayer").get("name")), pattern),
+                    cb.like(cb.lower(root.get("secondPlayer").get("name")), pattern)
             );
 
             return Optional.of(or);
